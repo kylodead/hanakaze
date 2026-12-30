@@ -3,7 +3,7 @@ import * as THREE from 'three';
 export const G={ // luz compartida por todos los materiales
   sunDir:{value:new THREE.Vector3(.4,.75,.55).normalize()},sunCol:{value:new THREE.Color(1.12,1.04,.96)},
   amb:{value:new THREE.Color(.62,.6,.78)},rimCol:{value:new THREE.Color(1.0,.72,.5)},time:{value:0},
-  skyT:{value:new THREE.Color('#8fa6e8')},skyH:{value:new THREE.Color('#ffc9a0')},skyG:{value:new THREE.Color('#2a2440')},outline:{value:1},moja:{value:0},env:{value:null},envK:{value:0},fire:{value:Array.from({length:7},()=>new THREE.Vector4(0,-50,0,0))},fireK:{value:0}
+  skyT:{value:new THREE.Color('#8fa6e8')},skyH:{value:new THREE.Color('#ffc9a0')},skyG:{value:new THREE.Color('#2a2440')},outline:{value:1},moja:{value:0},mira:{value:new THREE.Vector3(0,-999,0)},bra:{value:new THREE.Vector4(0,-99,0,0)},env:{value:null},envK:{value:0},fire:{value:Array.from({length:7},()=>new THREE.Vector4(0,-50,0,0))},fireK:{value:0}
 };
 const KIND={skin:0,face:1,hair:2,cloth:3,metal:4,eye:5,leather:6,ai:7,hairai:8,art:9,arthair:10,pbr:11,piel:12,ojo:13,boca:14,pelo:15,cara:16,melena:17,faz:18,ojos:19,ilus:20,acero:21};
 const VERT=`
@@ -180,7 +180,13 @@ float tatu(float t,vec3 q){float k=0.;
   return clamp(k,0.,1.);}
 #endif
 vec3 envc(vec3 r){float y=r.y;vec3 c=mix(skyH,skyT,smoothstep(.02,.7,y));c=mix(c,skyG,smoothstep(.02,-.25,y));if(envK>0.)c=mix(c,textureLod(env,r,1.6).rgb*1.5+.10,.80*envK);return c;}
+#ifdef TAPA
+uniform vec3 mira;
+#endif
 void main(){
+#ifdef TAPA
+{vec3 a=mira-cameraPosition;float L_=length(a);a/=L_;vec3 r=vW-cameraPosition;float s=dot(r,a),q=length(r-a*s)*L_/max(s,.35);float k=(1.-smoothstep(.75,1.9,q))*step(0.,s)*step(s,L_-.45);if(k>0.&&fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5)<k*.93)discard;}
+#endif
   vec4 tx=texture2D(map,vUv);float al=tx.a*opacity;if(al<alphaCut)discard;
   #ifdef BES
   vec3 bw=pow(abs(normalize(vNr)),vec3(5.));bw/=bw.x+bw.y+bw.z;vec2 qx=vL.zy*uS,qy=vL.xz*uS,qz=vL.xy*uS;tx=vec4(texture2D(map,qx).rgb*bw.x+texture2D(map,qy).rgb*bw.y+texture2D(map,qz).rgb*bw.z,1.);al=1.;
@@ -443,8 +449,8 @@ let _f;const FLN=()=>{if(!_f){_f=new THREE.DataTexture(new Uint8Array([128,128,2
 let _b;const BLK=()=>{if(!_b){_b=new THREE.DataTexture(new Uint8Array([0,255,0,255]),1,1);_b.needsUpdate=true;}return _b;};
 export function toon(o={}){
   const u=THREE.UniformsUtils.merge([THREE.UniformsLib.lights,THREE.UniformsLib.fog,{map:{value:null},tint:{value:new THREE.Color(o.tint||'#ffffff')},shade:{value:new THREE.Color(o.shade||'#b88aa0')},emis:{value:new THREE.Color(o.emis||'#000000')},emisK:{value:o.emisK??0},flash:{value:0},flashCol:{value:new THREE.Color(1,1,1)},dissolve:{value:0},roto:{value:0},disCol:{value:new THREE.Color(0,0,0)},rY:{value:new THREE.Vector2(0,1)},zb:{value:o.zb??0},rimK:{value:o.rim??1},specK:{value:o.spec??1},opacity:{value:o.opacity??1},alphaCut:{value:o.alphaCut??.35},fill:{value:1},luz:{value:1},gaze:{value:new THREE.Vector4(0,0,.05,0)},headInv:{value:new THREE.Matrix4()},modelRot:{value:new THREE.Matrix4()},rest:{value:new THREE.Matrix4()}}]);
-  u.map.value=o.map||null;if(o.irc){u.irC={value:new THREE.Color(1,1,1)};u.irK={value:0};}if(o.bes){u.tint2={value:new THREE.Color(1,1,1)};u.uS={value:o.uS||1};u.brK={value:1};}if(o.kind==='ilus'){u.tA={value:new THREE.Color(1,1,1)};u.tB={value:new THREE.Color(1,1,1)};u.tK={value:0};}if(o.mr)u.mrm={value:o.mr};else if(o.kind==='ai')u.mrm={value:BLK()};if(o.kind==='pbr'||o.kind==='piel'||o.kind==='ilus'||o.kind==='acero')u.nmp={value:o.nm||FLN()};for(const k of['sunDir','sunCol','amb','rimCol','skyT','skyH','skyG','time','env','envK','fire','fireK','moja'])u[k]=G[k];if(!o.fiel)u.fo={value:0};if(o.fiel){u.arM={value:new THREE.Vector4(0,0,0,0)};for(const k of['mdA','mdB','riA','riB','taC'])u[k]={value:new THREE.Color(1,1,1)};u.taT={value:0};u.her={value:0};u.fo={value:0};u.hdt={value:o.hd||null};}
-  const m=new THREE.ShaderMaterial({uniforms:u,vertexShader:VERT,fragmentShader:FRAG,lights:true,fog:o.fog!==false,transparent:!!o.transparent,depthWrite:o.depthWrite!==false,side:o.double?THREE.DoubleSide:THREE.FrontSide,alphaToCoverage:!!o.a2c,vertexColors:!!o.vc,defines:{KIND:KIND[o.kind||'cloth'],...(o.double?{DOUBLE:1}:{}),...(o.iris?{IRIS:1}:{}),...(o.forro?{FORRO:1}:{}),...(o.bes?{BES:1}:{}),...(o.fiel?{FIEL:1}:{}),...(o.irc?{IRC:1}:{})}});
+  u.map.value=o.map||null;if(o.irc){u.irC={value:new THREE.Color(1,1,1)};u.irK={value:0};}if(o.bes){u.tint2={value:new THREE.Color(1,1,1)};u.uS={value:o.uS||1};u.brK={value:1};}if(o.kind==='ilus'){u.tA={value:new THREE.Color(1,1,1)};u.tB={value:new THREE.Color(1,1,1)};u.tK={value:0};}if(o.mr)u.mrm={value:o.mr};else if(o.kind==='ai')u.mrm={value:BLK()};if(o.kind==='pbr'||o.kind==='piel'||o.kind==='ilus'||o.kind==='acero')u.nmp={value:o.nm||FLN()};for(const k of['sunDir','sunCol','amb','rimCol','skyT','skyH','skyG','time','env','envK','fire','fireK','moja'])u[k]=G[k];if(o.tapa)u.mira=G.mira;if(!o.fiel)u.fo={value:0};if(o.fiel){u.arM={value:new THREE.Vector4(0,0,0,0)};for(const k of['mdA','mdB','riA','riB','taC'])u[k]={value:new THREE.Color(1,1,1)};u.taT={value:0};u.her={value:0};u.fo={value:0};u.hdt={value:o.hd||null};}
+  const m=new THREE.ShaderMaterial({uniforms:u,vertexShader:VERT,fragmentShader:FRAG,lights:true,fog:o.fog!==false,transparent:!!o.transparent,depthWrite:o.depthWrite!==false,side:o.double?THREE.DoubleSide:THREE.FrontSide,alphaToCoverage:!!o.a2c,vertexColors:!!o.vc,defines:{KIND:KIND[o.kind||'cloth'],...(o.double?{DOUBLE:1}:{}),...(o.iris?{IRIS:1}:{}),...(o.forro?{FORRO:1}:{}),...(o.bes?{BES:1}:{}),...(o.fiel?{FIEL:1}:{}),...(o.irc?{IRC:1}:{}),...(o.tapa?{TAPA:1}:{})}});
   m.toneMapped=false;m.userData.kind=o.kind;return m;
 }
 export function outline(o={}){

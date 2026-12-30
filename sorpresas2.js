@@ -55,7 +55,7 @@ CINE.s_domingo=g=>{const[X,Z]=suelo(g);return[
 CINE.s_baile=g=>{const[X,Z]=suelo(g);return[
   {d:6.2,on(){quieta(g,X-1.2,Z+.4,-PI*.42);g.efe._ve=g.efe.velas(X-2,Z,{r:13});g.efe.bailan&&g.efe.bailan(X-3,Z);g.S.faroles(1.05);g.sfx.boom();[523,659,784,1047,1319].forEach((f,i)=>g.sfx.tone(1.6,f,f,.05,'sine',.25+.28*i));},cam(t,u){const k=E(cl(u));return{p:mano(v(X+L(1.6,5.2,k),L(1.3,1.0,k),Z+L(2.2,1.6,k)),t,.01),l:v(X-6,L(1.4,3.0,k),Z-L(.4,.2,k)),f:L(42,60,k),d:6,k:0};}},
   {d:4.4,cam(t,u){const k=E(cl(u)),a=L(1.1,2.2,k);return{p:mano(v(X-2+Math.sin(a)*L(5.2,4.0,k),L(5.2,3.6,k),Z+Math.cos(a)*4.2),t,.01),l:v(X-3,L(.9,1.6,k),Z),f:54,d:6,k:.08};}}];};
-CINE.s_chispas=g=>{const C=v(.2,1.0,-.6);return[
+CINE.s_chispas=g=>{const C=v(0,1.0,-1.6);return[
   {d:7.4,on(){const h=quieta(g,-1.0,.6,PI*.72);const m=g.gente.c.voz;if(m){m.root.visible=true;m.root.position.set(1.5,0,.3);m.root.rotation.y=-PI*.62;m.play('idle',{fade:0,force:true});m.express&&m.express('suave',.8);}this._m=m;g.efe._ch=g.efe.chispas(C);g.efe._ch.ritmo=1;g.sfx.tone(.5,2100,1500,.16,'triangle');g.sfx.tone(.8,3200,2900,.08,'sine');},
    up(t){const q=1-E(cl((t-1.1)/.8));g.efe._ch.ritmo=q;if(t>1.1&&!this.b2){this.b2=1;g.efe.hielo(1);g.sfx.slow&&g.sfx.slow();}},cam(t,u){const k=E(cl((t-1.3)/5.6)),a=L(.55,-1.9,k),r=L(4.0,3.3,Math.sin(k*PI));return{p:mano(v(.25+Math.sin(a)*r,L(1.25,1.7,k),.0+Math.cos(a)*r),t,.006*(1-k)),l:v(.2,L(1.25,1.45,k),.1),f:L(46,52,k),d:3.4,k:.18};}},
   {d:.1,up(){const m=g.gente.c.voz;if(m)m.root.visible=false;},cam(){return{p:v(-3,1.7,-1),l:v(.2,1.45,.1),f:52,d:3.4,k:0};}}];};

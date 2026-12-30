@@ -399,14 +399,16 @@ export const ACTOS={
   await say("Celia","¡Estás viva! ¡Y del derecho! Cuéntamelo todo. ¿Qué hay abajo?","joy");
   await say("Reena","Cinco salas. Mañana empiezo por la primera.","firme");}},
 14:{id:14,t:'Siempre es domingo',s:'En la primera sala hay un pueblo que lleva siete años esperando para empezar a comer.',gente:['La Otra'],th:'valle',en:'aldea_v',mus:'story',est:[['Escuchar a todo el pueblo',()=>true],['Encontrar qué falta en la mesa a la primera',(g,F)=>!F.err]],async run(g,F){const{say,ask,fight,cine,lugar}=g.S;
+  g.efe.atrezo('domingo',-3.2,-2.2);
   await say("","Reena abre la puerta de la primera sala. Dentro hay un pueblo entero, con su río y su campanario. Es mediodía y huele a asado.");
+  await cine('s_ver');
   await say("La madre","¡Pasa, hija, siéntate! Empezamos en cuanto llegue mi hijo. Ha ido a por agua. Debe de estar al caer.","joy");
   await say("","La mesa ocupa toda la plaza. Hay treinta sillas y veintinueve personas sentadas. Todas tienen los cubiertos en la mano, pero nadie come.");
   await say("Reena","¿Cuánto rato lleváis esperando?","duda");
   await say("La madre","Un ratito de nada. Es domingo, no hay prisa.");
   await say("","El sol está quieto encima del campanario. En este pueblo es el mismo domingo desde hace siete años.");
-  g.S.figuras([[-3.2,-1.6],[-1.4,-3.2],[1.4,-3.2],[3.2,-1.6]],'#d8b070');
-  await g.S.puzle({n:'Domingo',c:'#ffd07a',obj:{t:'pistas',txt:'Averigua por qué no empiezan',p:[[-2.9,1.6,'El abuelo',"Mi nieto fue al pozo. Dijo: «Volveré antes de que se enfríe la sopa». Por eso no dejamos que se enfríe.",1.2],[3.6,-.4,'',"Hay un reloj de pared colgado de un árbol. Está parado a las dos y diez. A esa hora salió el niño de casa.",1.6],[-3.4,-2.6,'',"El cubo del pozo está mojado. El niño llegó hasta aquí y llenó la jarra.",.8],[2.6,2.8,'La madre',"¿Que si hemos ido a buscarlo? No hace falta. Si está a punto de llegar.",1.3],[.2,-4.1,'',"Junto al puente, entre la hierba, hay una armadura muy pequeña. En la mano lleva una jarra llena de agua. Está vuelta hacia el pueblo.",.7]]}});
+  g.S.figuras([[-1.75,-4.3,-1.5708],[-1.75,-.9,-1.5708],[-4.65,-2.6,1.5708],[-4.65,.8,1.5708]],'#d8b070');
+  await g.S.puzle({n:'Domingo',c:'#ffd07a',obj:{t:'pistas',txt:'Averigua por qué no empiezan',p:[[-1.3,1.2,'El abuelo',"Mi nieto fue al pozo. Dijo: «Volveré antes de que se enfríe la sopa». Por eso no dejamos que se enfríe.",1.2],[3.6,-.4,'',"Hay un reloj de pared colgado de un árbol. Está parado a las dos y diez. A esa hora salió el niño de casa.",1.6],[4.4,-4.4,'',"El cubo del pozo está mojado. El niño llegó hasta aquí y llenó la jarra.",.8],[2.6,2.8,'La madre',"¿Que si hemos ido a buscarlo? No hace falta. Si está a punto de llegar.",1.3],[.2,-4.1,'',"Junto al puente, entre la hierba, hay una armadura muy pequeña. En la mano lleva una jarra llena de agua. Está vuelta hacia el pueblo.",.7]]}});
   await say("Reena","Llenó la jarra y volvió corriendo, para que no se enfriara la sopa. Se cayó del puente.","sad");
   await say("","Su familia prometió no empezar a comer sin él. Y aquí siguen, sin querer saber por qué no llega.");
   F.a14_p=await ask("Todo el pueblo sonríe a Reena con los cubiertos en la mano. ¿Qué hace?",[["Decirles en voz alta que el niño no va a volver.","Es la verdad"],["Traer la armadura del niño y sentarla en su silla.","La silla número treinta"],["Sentarse ella en la silla vacía.","Así podrían empezar"]]);
@@ -419,6 +421,7 @@ export const ACTOS={
   await say("La madre","Te dije que no corrieras por el puente.","sad");
   await say("","Alguien se echa a llorar. Y luego, por fin, alguien empieza a comer.");
   g.S.sinfiguras();g.post.u.fl.value=.6;await g.S.lugar('valle_t','aldea_v');
+  g.efe.atrezo('domingo',-3.2,-2.2);
   await say("","El sol, que llevaba siete años quieto, empieza a ponerse.");
   await say("El abuelo","Mira, muchacha, qué colores. Ya no me acordaba de que los días se acababan.","suave");
   await Promise.all(['yunt','ilyra','lina'].map(n=>g.gente.trae(n)));await cine('s_domingo');
@@ -462,7 +465,9 @@ export const ACTOS={
   await say("","La llave abre la puerta del fondo. Al otro lado hace calor y se oye el mar.");
   await g.S.traje(null);}},
 16:{id:16,t:'La fragua',s:'La tercera sala es un recuerdo de hace siete años. Maren está dentro, y habla con Reena como si no hubiera pasado nada.',gente:['Maren'],th:'planar',mus:'hoguera',est:[['Forjar sin fallar más de dos golpes',g=>g.fallos<=2],['No apartar la mirada',(g,F)=>F.a16_g!==1]],async run(g,F){const{say,ask,fight,cine,lugar}=g.S;
+  g.efe.atrezo('fragua');
   await say("","La tercera sala es una fragua junto al mar. Reena la reconoce. Es la que salió dibujada en el mapa de Celia.");
+  await cine('s_ver');
   await say("","Una mujer trabaja de espaldas, con los brazos al aire y el pelo recogido con un clavo. Canta en voz baja. Es Maren, siete años más joven.");
   await say("Maren","Llegas tarde. El hierro no espera. Bueno, yo sí, pero no se lo digas al hierro.","fun");
   await say("Reena","Maren… ¿Puedes verme?","surprised");
@@ -491,6 +496,7 @@ export const ACTOS={
   await say("Maren","…y entonces el burro se comió el encargo. Oye, ¿me estás escuchando? Parece que hayas visto un fantasma.","joy");
   await say("Reena","Algo así.","suave");
   g.S.flash();
+  g.efe.quitaAtrezo();
   await say("","La fragua desaparece. Reena vuelve a estar sola sobre la hierba. Se toca la mejilla. La mancha de carbón sigue ahí.");}},
 17:{id:17,t:'El tribunal de las flores',s:'En la cuarta sala, las flores juzgan a Reena por haber acabado con tantas promesas.',gente:['Nima','La Otra'],th:'torre',mus:'mystery',est:[['Cruzar las losas sin repetir ninguna',g=>g.fallos<=1],['Sin caer ni una vez',g=>!g.caidas]],async run(g,F){const{say,ask,fight,cine,lugar}=g.S;
   await say("","La cuarta sala es un tribunal. En las gradas no hay personas, sino miles de flores. Todas se giran para mirar a Reena.");
@@ -601,7 +607,9 @@ export const ACTOS={
   await say("Reena","Pues ahora la enciendo.","firme");
   await g.S.puzle({n:'La luz que no encendiste',c:'#ff9a7a',obj:{t:'luz',txt:'Gira los cristales y lleva la luz hasta las flores',quien:O,voces:["Esa flor la planté el primer invierno que pasé sola.","Esa, el día que dejé de poner tu plato en la mesa.","Esa creció sin que nadie la plantara. Es la más bonita, y me da mucha rabia."],src:[-4.6,2.4,2],esp:[[-1,2.4,1],[-1,-3,5],[3.4,-3,3],[3.4,2.4,0]],flo:[[-1,-.4],[1.2,-3],[3.4,0]],sol:[2,0,6,4]}});
   await g.S.puzle({n:'La luz que no encendiste',c:'#ff9a7a',obj:{t:'luz',txt:'Un giro más',quien:O,voces:['',"Para. Me hace daño en los ojos.",''],src:[0,5,4],esp:[[0,1.6,2],[-3.4,-1.8,0],[3.6,-1.8,7],[3.6,3,4]],flo:[[-1.7,-.1],[0,-1.8],[3.6,.8]],sol:[5,2,0,4]}});
+  g.efe.atrezo('cocina',0,-4.4);
   await say("","Ahora hay luz, y se ve que esto no es una sala. Es la cocina de Maren. Hay dos tazas en la mesa y una silla apartada, como si alguien fuera a volver enseguida.");
+  await cine('s_ver');
   await say("La Otra","He pasado siete años encerrada en esta cocina, echándola de menos todos los días. ¡Y tú, fuera, sin acordarte de nada! ¡Coge la espada!","angry");
   await say("Reena","No voy a pelear contigo.","sad");
   await say("La Otra","¡Ya me venciste una vez! ¡Hazlo otra vez! ¡Es lo único que sabes hacer!","angry");
@@ -614,6 +622,7 @@ export const ACTOS={
   await say("","La otra Reena le pone la mano en la quemadura, se convierte en luz y entra en ella. Las dos vuelven a ser una sola.");
   await cine('s_una');
   g.S.flash();g.arm.pe.echa(g.hero.p.clone().setY(1.4),80,{c:'#ff5a5a',v:4,up:4,r:1,g:1.4,vida:5,fl:9});g.hero.hp=g.hero.max;await g.S.pausa(900);
+  g.efe.quitaAtrezo();
   await say("Reena","…«Se me ha quemado la cena, pero te he guardado lo de en medio».","suave");
   await say("","Es lo primero que Reena recuerda de Maren. No es una frase importante. Aun así, se sienta en la hierba y se echa a llorar.");}},
 21:{id:21,t:'Lo que robó Nima',s:'Nima lleva semanas escondiendo una carta. Es de Maren, y es para Reena.',gente:['Nima','Maren'],th:'ciudad_ll',en:'plaza_e',mus:'story',est:[['Alcanzar a Nima',()=>true],['Sin caer ni una vez',g=>!g.caidas]],async run(g,F){const{say,ask,fight,cine,lugar}=g.S;
@@ -861,7 +870,9 @@ export const ACTOS={
   await say("Kaela","Reena. Esa flor negra es de alguien que te quiere y no sabe decírtelo. Va a volver. Contéstale tú antes.","suave");}},
 28:{id:28,t:'Carta a Maren',s:'Reena decide escribirle a Maren. Se le da mucho mejor la espada.',gente:['Nima','Alba','Tule'],th:'ciudad_n',en:'terraza',mus:'hoguera',est:[['Terminar la carta',()=>true],['Elegir lo más difícil de decir al menos dos veces',(g,F)=>(F.ve||0)>=2]],async run(g,F){const{say,ask,fight,cine,lugar}=g.S;
   g.S.faroles(.7,1);F.ve=0;
+  g.efe.atrezo('carta',-1.7,-.6,.3);
   await say("","Medianoche. Reena quiere contestar a Maren antes de que vuelva la Flor Negra. Lleva una hora delante del papel y ya ha tirado tres hojas.");
+  await cine('s_ver');
   await say("Reena","«Querida Maren». No. «Maren». Tampoco. «Hola».","angry");
   await say("Nima","«Hola» está bien. Es corto y no asusta.","fun");
   await say("Alba","¿Qué quieres decirle?","suave");
@@ -932,7 +943,9 @@ export const ACTOS={
   await say("Alba","He encendido un farol en tu ventana. Vuelve, por favor.","suave");
   await g.S.corre({sale:[63,-35.4,28,-Math.PI/2],mus:'jardin',txt:'Sube hasta la puerta del cielo',rf:3,cae:13,ruta:[[58,-53,1e3],[46,-61,1e3],[35,-56,1e3],[26,-45,1e3],[16,-33,1e3],[8,-22,1e3],[1,-10,1e3],[-2,1.8,1e3]],asc:[],dice:{1:[A,"Mira hacia abajo un momento. Toda esa gente te está esperando."],4:[J,"¡Desde aquí pareces una chispa! ¡Dale fuerte!"]},pista:'El viento sube de isla en isla. Salta dentro de cada remolino y déjate llevar.'});
   await g.S.lugar('planar');
+  g.efe.atrezo('casa');
   await say("","En el centro del Jardín está la fragua, junto al mar. El fuego está encendido y Maren ha puesto la mesa. Hay dos tazas.");
+  await cine('s_ver');
   await say("Maren","He leído tu carta. Cuatro veces.","sad");
   await say("Reena","Entonces dime qué te prometí.","suave");
   await say("Maren","Si te lo digo, la flor se abrirá. La última vez casi te mata.","sad");
@@ -941,6 +954,7 @@ export const ACTOS={
   await say("Reena","Pues ya he vuelto.","suave");
   await say("","La quemadura de Reena se abre, y dentro está la flor, roja y entera. No duele. La promesa está cumplida.");
   await say("","El viento se da cuenta de que ha perdido otra flor, y viene a buscarla.");
+  g.S.flash();g.efe.quitaAtrezo();
   await fight({w:['tam','rbm','lab'],n:'Todo lo que no quiere soltar',c:'#ff5a7a',hp:900});
   await say("Maren","Es Kaze, el Viento Primero. Reena, no se puede vencer al viento.","surprised");
   await say("Reena","No quiero vencerlo. Quiero que suelte lo que no es suyo.","firme");
@@ -975,7 +989,9 @@ export const ACTOS={
   await say(J,"¡Que hay gente! ¡Traigo churros! ¡Me tapo los ojos! ¡Es mentira, no me los tapo!",'joy');
   await say("Alba","Hemos llamado tres veces.","suave");
   await say("Sena","He ganado la apuesta. Dije que las pillaríamos besándose.","fun");
+  g.efe.atrezo('desayuno',-2.6,-2.4,1.1);
   await say("","En diez minutos hay catorce personas en una cocina para dos. Tadeo ha traído limones. Nadie se atreve a decirle que no.");
+  await cine('s_ver');
   await say("Maren","¿Siempre es así?","suave");
   await say("Reena","Normalmente es peor.","suave");
   F.a30_m=await ask("Maren mira a todo el mundo desde la puerta de la cocina, como si no supiera si puede entrar.",[["«Quédate».","Una sola palabra"],["«Tienes carbón en la nariz».","No es verdad"],["Ponerle un plato en la mesa.","El suyo"]]);
