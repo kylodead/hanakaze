@@ -34,6 +34,11 @@ export const ACTOS={
   if(F.n===0)await say("","La armadura suspira, como quien por fin puede sentarse. Luego se deshace en pétalos, sin hacer ruido.");
   if(F.n===1)await say("","Caminan juntas los nueve pasos. Al llegar al altar, la armadura se deshace en pétalos, y en la mano de Reena solo queda el velo.");
   if(F.n===2)await say("","La Novia se mira la mano durante un buen rato. Después, la armadura se deshace en pétalos, empezando por los dedos.");
+  await say("","Pero los pétalos no llegan al suelo. Suben, se juntan en el aire y forman una sola flor, más grande que el altar.");
+  await cine('s_flor');
+  await say("Rita","¡Qué preciosidad! ¿Esto pasa siempre?","surprised");
+  await say("Reena","No. Solo cuando alguien cumple la promesa.","suave");
+  g.efe.quita(g.efe._fl);
   await say("","Entre las flores del ramo aparece una carta doblada en cuatro. La escribió el novio.");
   await say("Reena","«No corras. Te espero».","sad");
   await say("Rita","Entonces él creyó que lo había dejado plantado. Lleva siete años creyéndolo.","sad");
@@ -69,6 +74,7 @@ export const ACTOS={
   await say("","Es un pétalo rojo. Cuando Reena lo coge, le arde la quemadura del pecho, y el aire se abre delante de ellas como una cortina.");
   await g.S.lugar('planar');
   await cine('jardin');
+  await cine('s_jardin');
   await say("Reena","¿Qué es este sitio?","surprised");
   await say("Nima","No lo sé. Pero mira cuántas flores. Reena… ¿Y si son las nuestras? ¿Y si es aquí donde las trajo el viento?","surprised");
   await say("","Antes de que puedan dar un paso, la puerta se cierra y las deja otra vez en la calle. Reena todavía tiene el pétalo en la mano.");}},
@@ -89,7 +95,10 @@ export const ACTOS={
   await say("Celia","Con tu pétalo puedo dibujar un mapa que funcione. Pero me faltan cinco hojas. Ayer el gato estornudó y salieron volando. Están por los tejados.","joy");
   await g.S.lugar('ciudad','muelle');
   await g.S.corre({sale:[-50.5,-6,2,Math.PI],corte:1,mus:'port',txt:'Recoge las hojas del mapa',ruta:[[-46,-28.6],[-38,-46],[-9,-25.6,22],[14.8,-18.6,31],[17,1.6,8]],asc:[[-52,-14,2],[-41,-36],[-18,-40],[-14,-25.6,22],[4,-25.6,22],[4,-12,8]],dice:[[C,"¡Esa es la de la costa! ¡O una mancha de café! ¡Me sirven las dos!"],[C,"¡Esa la ha mordido el gato, pero se lee bien!"],[C,"¡Esa es la del acueducto! ¡No mires abajo!"],[C,"¡La del reloj! ¡No te fíes de la hora, que lleva siete años parado!"],[C,"¡Cinco de cinco! ¡Ya podemos empezar!"]],pista:'Las hojas están en lo alto. Busca los remolinos de pétalos: el viento te sube.',en:'plaza_e'});
+  await say("Celia","¡Las cinco hojas! ¡Dame el pétalo! Esta noche vas a ver algo que no ha visto nadie.","joy");
+  await g.S.lugar('ciudad_n','plaza_e');
   await say("","Ya es de noche. Celia mete el pétalo en su farol, y la luz dibuja un mapa en el suelo de la plaza. Un momento después, el mapa empieza a moverse.");
+  await cine('s_mapa');
   await say("Celia","¡Solo se dibuja si hay alguien dentro de la luz! ¡Ponte encima y no te salgas! ¡Y cuidado, que la luz atrae a los cuervos!","surprised");
   await fight({w:['cc','ca','ccr'],bucle:1,n:'Cuervos carteros',c:'#ffcf6a',hp:560,obj:{t:'mapa',s:32,txt:'No te salgas del mapa',quien:C,voces:["¡La costa! ¡Ya tengo la costa!","¡Ahora sale un camino! ¡Sigue ahí dentro!","¡Solo falta el centro! ¡No te salgas ahora!"]},first:'El mapa se mueve. Pelea sin salirte de la luz.'});
   await fight({w:['rcb','mrm'],n:'Los que venían detrás',c:'#5a7bff',hp:860,en:'plaza'});
@@ -140,6 +149,9 @@ export const ACTOS={
   await say("El Podador","Ella me pidió que no te tocara. Ahora entiendo por qué.");
   await say("Reena","¿Ella? ¿Quién es ella?","surprised");
   await say("","El Podador no llega a contestar. La máscara se le parte en dos. Debajo no hay cara, solo tierra negra y una semilla que acaba de brotar.");
+  await say("","La semilla cae al suelo y echa raíces. Un momento después, los cerezos cortados vuelven a crecer, todos a la vez.");
+  await cine('s_cerezos');
+  await say("Alba","Los cerezos… Los plantó mi maestra. Creía que los habíamos perdido.","surprised");
   await say("Reena","Alguien le pidió que no me hiciera daño. Alguien que me conoce.","firme");
   await say("Alba","Averiguaremos quién es. Pero antes siéntate, que estás sangrando.","suave");}},
 11:{id:11,t:'Lo que pesa una carta',s:'Por las noches, Nima devuelve las cartas que el viento dejó sin dueño. Hoy necesita ayuda.',gente:['Nima'],th:'ciudad_n',en:'plaza_e',mus:'port',est:[['Todas las direcciones a la primera',(g,F)=>!F.err],['Terminar el reparto',()=>true]],async run(g,F){const{say,ask,fight,cine,lugar}=g.S;
@@ -198,11 +210,13 @@ export const ACTOS={
   await say("Tadeo","La noche del viento se me cayó la flor. Tenía a doscientos hombres delante y no recordaba por qué luchábamos. Así que los mandé a casa.","sad");
   await say("Nima","Siento interrumpir, pero hay un ejército en la colina. Son cientos, y todos son Huecos. Menos la que va delante.","duda");
   await say("","Bajan en formación, sin tambores. Son armaduras vacías que marchan como soldados. Las dirige una mujer viva.");
+  await cine('s_ejercito');
   await say("Kaela","¡Candelar! Soy la general Kaela. No quiero quemar vuestra ciudad. Quiero la única flor que el viento no se llevó. Entregádmela y nos iremos.","firme");
   await say("Reena","Esa flor la llevo en el pecho. ¿Para qué la quieres?","angry");
   await say("Kaela","Para devolverles la vida a mis soldados. Les prometí que los llevaría a casa, y voy a cumplirlo.");
   await say("Tadeo","Muchacha, dentro de esas armaduras ya no queda nadie.","sad");
   await say("Kaela","¡No digas eso! ¡Te están oyendo!","angry");
+  g.efe.legion(0);
   await fight({w:['lrl','mrb','llar'],bucle:1,n:'Los Fieles',c:'#5a9aff',hp:640,en:'prado',obj:{t:'colina',s:38,r:3.2,txt:'Que nadie ocupe el huerto',quien:T,voces:["¡Eso es! ¡El perejil, intacto!","¡Cuidado con el limonero! ¡Tiene más años que yo!",'']},first:'Echa a los enemigos del huerto y quédate dentro del círculo.'});
   await say("Nima","¡Reena! ¡Han roto la Puerta Norte! ¡Van a la plaza a apagar los faroles!","surprised");
   await say("Tadeo","Ve tú. De la muralla me encargo yo.","firme");
@@ -231,6 +245,8 @@ export const ACTOS={
   await say("Reena","¿Quién ha dicho eso?","surprised");
   await say("Jara","Yo no he oído nada. Y eso me da más miedo que si lo hubiera oído.","duda");
   await fight({w:['at','tm','ata'],bucle:1,n:'Tejedoras de espinas',c:'#38e6b0',hp:540,obj:{t:'letras',w:'MAREN',txt:'Recoge el nombre, letra a letra',quien:M,voces:["No las leas, por favor.","Siempre has sido una cabezota.","Antes me hacías caso. Una vez de cada diez.","Una letra más y sabrás cómo me llamo.",'']},first:'Coge primero la letra que más brilla. Forman un nombre.'});
+  await say("","Las cinco letras suben hasta el cielo y se quedan allí, escritas con estrellas.");
+  await cine('s_nombre');
   await say("Reena","M, A, R, E, N. Maren.","surprised");
   await say("Maren","Hacía siete años que nadie decía mi nombre.","sad");
   await say("Reena","Tú me conoces. Fuiste tú quien le pidió al Podador que no me tocara.","firme");
@@ -240,6 +256,7 @@ export const ACTOS={
   if(F.o===1)await say("Maren","Reena.","suave");
   if(F.o===1)await say("","Lo dice con tanto cariño que, por un momento, la quemadura deja de doler.");
   await say("","El suelo se abre. De debajo de la isla sale una raíz gigantesca. Viene del Jardín, y quiere llevarse las letras.");
+  g.efe.quita(g.efe._pa);
   await fight({w:['B'],bn:'La Raíz Madre, la que sostiene el Jardín',bc:'#ff5a8a',bm:'sierpe',c:'#38e6b0',hp:1100,bhp:5200});
   await say("","La raíz se hunde en el mar. En una de las piedras han vuelto a aparecer algunas letras.");
   await say("Jara","«Jara y…». El resto está roto.","duda");
@@ -302,6 +319,7 @@ export const ACTOS={
   await say("Reena","¿Y podría?","duda");
   await say("Sena","No. Están muertos. Murieron de frío cuando volvían a casa, la misma noche del viento. En el fondo, ella lo sabe.","sad");
   await say("","El suelo tiembla. Al otro lado del valle, un acantilado entero se pone de pie. Es un Hueco hecho de piedra, tan alto como una torre.");
+  if(!g.fast){await g.fauna.prepara({w:[],bm:'coloso'});await g.S.en('llano');await cine('s_muro');const b=g.fauna.L.coloso[0];b.a.root.scale.setScalar(1);b.off();await g.S.en('abadia');}
   await say("Rita","¡Que me destroza el camino! ¡Lo acababa de arreglar!","angry");
   await say("Sena","¿Lo hacemos a medias?","fun");
   await say("Reena","A medias.","firme");
@@ -341,7 +359,9 @@ export const ACTOS={
   await say("Reena","¿Qué te prometí, Maren?","duda");
   await say("Maren","No voy a decírtelo. Si lo recuerdas, la flor volverá a abrirse y acabará lo que empezó.","sad");
   await say("","Detrás de Maren se abre una flor negra, enorme, con ojos. Ha crecido durante siete años con todo lo que Maren siente y no se atreve a decir.");
+  await cine('s_negra');
   await say("Maren","¡Vete, Reena! ¡A ella no sé pararla!","surprised");
+  g.efe.quita(g.efe._ne);if(g.efe._ex0)g.post.u.ex.value=g.efe._ex0;
   await fight({w:['aar','B'],n:'La maleza',c:'#ff2a4d',bn:'La Flor Negra, lo que Maren calla',bc:'#a13cff',jm:'voz',mus:'negra',hp:800,bhp:6000,bt:"¿Te acuerdas ya?"});
   await say("","La Flor Negra se cierra y se hunde en la tierra. Maren ha desaparecido con ella. En la hierba solo queda un guante de herrera, pequeño y quemado.");
   F.j=await ask("El guante es de Maren.",[["Ponérselo.","Le queda pequeño, pero le resulta familiar"],["Guardarlo.","Para devolvérselo en persona"]]);
