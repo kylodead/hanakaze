@@ -5,7 +5,8 @@ export class Voz{
   async carga(){try{this.M=await fetch('./voz.json').then(r=>r.json());}catch(e){this.M={};}}
   paquete(k){return this.p[k]=this.p[k]||fetch(`./v_${k}.mp3`).then(r=>r.arrayBuffer()).then(sinID3).catch(()=>null);}
   dato(w,t){return this.M&&this.M[h32((w||'')+'|'+t)];}
-  buf(d){const k=d[0]+d[1];return this.b[k]=this.b[k]||this.paquete(d[0]).then(a=>a&&this.s.c?this.s.c.decodeAudioData(a.slice(d[1],d[1]+d[2])):null).catch(()=>null);}
+  // los gritos de combate se quedan; de las conversaciones sólo las últimas
+  buf(d){const k=d[0]+d[1];if(this.b[k])return this.b[k];if(d[0]!=='c'){const L=this.o_=this.o_||[];L.push(k);while(L.length>14)delete this.b[L.shift()];}return this.b[k]=this.paquete(d[0]).then(a=>a&&this.s.c?this.s.c.decodeAudioData(a.slice(d[1],d[1]+d[2])):null).catch(()=>null);}
   salida(){if(this.g||!this.s.c)return;const c=this.s.c;this.g=c.createGain();this.g.gain.value=1.15;this.an=c.createAnalyser();this.an.fftSize=512;this.g.connect(this.an);this.g.connect(this.s.o);const w=c.createGain();w.gain.value=.35;this.g.connect(w);w.connect(this.s.rv);this.d=new Float32Array(512);}
   // frase de conversación: corta la anterior y baja la música
   di(w,t){this.calla();const d=this.on&&this.dato(w,t);if(!d||!this.s.c)return null;this.salida();const id=this.id=(this.id||0)+1;const r={dur:d[3],fin:null,ini:0};this.buf(d).then(b=>{if(id!==this.id)return;if(!b){r.ok=1;r.fin&&r.fin();return;}const c=this.s.c,s=c.createBufferSource();s.buffer=b;s.connect(this.g);s.start(c.currentTime+.03);r.ini=c.currentTime+.03;this.act=s;this.baja(1);s.onended=()=>{if(this.act===s){this.act=null;this.baja(0);r.ok=1;r.fin&&r.fin();}};});return r;}
