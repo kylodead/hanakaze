@@ -1,0 +1,55 @@
+HANAKAZE · piezas de terceros y sus condiciones
+
+Todo lo que lleva el juego es gratis y se puede usar, modificar y publicar.
+
+Historia, personajes y textos
+- Originales, escritos para este juego.
+
+Personajes
+- Cuerpos, cabezas, expresiones y parte de la ropa: malla base de MakeHuman (CC0), modificada.
+- Las cuatro heroínas (Reena, Linde, Nara y Vega), sus armas y sus trajes: tus modelos 3D, hechos con ChatGPT. Se han usado tal cual; esqueleto, gestos de la cara, tintes, roturas y el cuerpo que va debajo son añadidos para el juego.
+- Capas bordadas de tres trajes: de tus modelos de Dorna, Inés y Malva.
+- Pelo, texturas y sombreado: hechos para el juego.
+
+Huecos y jefes con armadura
+- La Novia, El Podador y los cuatro tipos de Hueco, con sus armas y máscaras: modelos hechos para el juego.
+
+Movimientos y ropa
+- Animaciones: biblioteca Mesh2Motion (CC0) y movimientos propios.
+- Vestuario y peinados del resto del reparto: hechos para el juego.
+
+Bestias
+- Esqueletos, movimientos y malla de partida: Mesh2Motion (CC0). Máscaras, pétalos, casas, raíces, crines y texturas: hechos para el juego.
+
+Voces (generadas por ordenador, no son actores)
+- En japonés, con VOICEVOX (https://voicevox.hiroshiba.jp):
+  VOICEVOX:WhiteCUL, VOICEVOX:ちび式じい, VOICEVOX:中国うさぎ, VOICEVOX:中部つるぎ, VOICEVOX:九州そら, VOICEVOX:冥鳴ひまり, VOICEVOX:剣崎雌雄, VOICEVOX:四国めたん, VOICEVOX:夜語トバリ, VOICEVOX:春日部つむぎ, VOICEVOX:暁記ミタマ, VOICEVOX:東北ずん子, VOICEVOX:東北イタコ, VOICEVOX:波音リツ, VOICEVOX:満別花丸, VOICEVOX:猫使アル, VOICEVOX:猫使ビィ, VOICEVOX:玄野武宏, VOICEVOX:里石ユカ, VOICEVOX:雀松朱司, VOICEVOX:離途, VOICEVOX:麒ヶ島宗麟
+
+Música
+- 'Aphelion' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au
+- 'Escape Velocity' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au
+- 'Golden Hour' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au
+- 'Goliath' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au
+- 'Juggernaut' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au
+- 'Meanwhile' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au
+- 'Penumbra' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au
+- 'Ride the Wind' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au
+- 'Rise Above' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au
+- 'Sanctuary' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au
+- 'Sentinel' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au
+- 'Simulacra' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au
+- Las doce se han recortado para que suenen en bucle y se ha igualado su volumen.
+- Tema de la marea y toque de derrota, compuestos para el juego:
+- Versilian VSCO 2 CE y VCSL (CC0), guitarras y batería de Karoryfer (CC0), coro de FluidR3 (MIT).
+
+Escenarios
+- El Jardín, la ciudad de Candelar y los demás lugares están hechos para el juego. Las estatuas usan la malla base de MakeHuman (CC0).
+
+Programa
+- three.js, meshoptimizer y three-mesh-bvh: licencia MIT.
+
+Retratos vivos, apertura, menú y avances
+- Son tus propios dibujos. Se han ampliado con Real-ESRGAN (BSD 3) y recortado con isnet-anime (Apache 2.0). El movimiento de ojos, boca, pelo y cabeza está hecho para el juego.
+
+Letras
+- Marcellus (Astigmatic), Alegreya Sans (Juan Pablo del Peral) y Yuji Boku (Kinuta Font Factory): licencia SIL Open Font License 1.1.
