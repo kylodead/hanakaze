@@ -264,7 +264,7 @@ export const ACTOS={
   await say("Reena","Averiguaremos quién era. Y quién es Maren. Venga, te invito a cenar.","suave");
   await say("Jara","Trato hecho. Tú pagas y yo remo.","joy");}},
 12:{id:12,t:'Función de noche',s:'Pía estrena por fin. El teatro está lleno, pero el público no respira.',gente:['Pía','Dalia'],th:'boda',mus:'mystery',est:[['Tocar bien tres de cada cuatro notas',(g,F)=>(F.rit||0)>=.75],['Sin caer ni una vez',g=>!g.caidas]],async run(g,F){const{say,ask,fight,cine,lugar}=g.S;
-  await g.S.traje('azahar');g.S.figuras([[-5.6,2.2],[-4.4,4.4],[-6.4,4.8],[5.6,2.2],[4.4,4.4],[6.4,4.8],[-2.6,6.4],[2.6,6.4]],'#c08a5a');
+  await g.S.traje('noche');g.S.figuras([[-5.6,2.2],[-4.4,4.4],[-6.4,4.8],[5.6,2.2],[4.4,4.4],[6.4,4.8],[-2.6,6.4],[2.6,6.4]],'#c08a5a');
   await say("","Pía lleva media vida soñando con cantar en un teatro lleno. Esta noche estrena en el viejo teatro de la ciudad, y ha invitado a Reena.");
   await say("Pía","¡Has venido! ¡Y con el vestido que te ha hecho Dalia!","joy");
   await say("Dalia","Te queda perfecto. Date la vuelta, que te vea bien.","fun");
@@ -281,14 +281,16 @@ export const ACTOS={
   await g.S.puzle({mus:0,n:'La canción de Pía',c:'#ff9a4a',obj:{t:'ritmo',txt:'Toca para Pía. Pulsa al pasar por el aro',bpm:88,quien:P,otra:"¡Otra vez desde el principio! ¡No pasa nada, a mí me sale mal siempre!",bajo:[110,87.3,130.8,98],com:4,min:.5,mus:[[1,'l',440],[1,'l',523.3],[2,'f',659.3],[1,'l',587.3],[1,'l',523.3],[2,'f',440],[1,'l',392],[1,'l',440],[1,'l',523.3],[1,'e',587.3],[2,'f',659.3],[2,'f',523.3],[1,'l',440],[.5,'l',523.3],[.5,'l',587.3],[2,'f',659.3],[1,'l',783.99],[1,'l',659.3],[2,'f',587.3],[1,'e',523.3],[1,'l',587.3],[1,'l',523.3],[1,'l',440],[2,'f',392],[2,'f',440],[.5,'l',523.3],[.5,'l',587.3],[1,'l',659.3],[1,'e',783.99],[1,'l',880],[2,'f',783.99],[1,'l',659.3],[1,'l',587.3],[4,'f',523.3]]}});
   await say("","Hoy Pía no canta una de sus canciones de broma. Canta sobre alguien que guarda un asiento libre a su lado, por si una persona vuelve.");
   await say("","Cuando termina hay un silencio. Después, una armadura se levanta y aplaude. Luego otra. Al final aplaude el teatro entero.");
-  g.sfx.noise(3.2,2600,1400,.7,.7,'bandpass');g.arm.pe.echa(g.hero.p.clone().setY(3.5),70,{c:'#ff8aa8',v:4,up:2,r:4,g:1.4,vida:5,fl:9});await g.S.pausa(1400);
+  await g.gente.trae('lina');await cine('s_funcion');
   await say("Pía","Me están aplaudiendo, Reena. A mí.","sad");
   g.S.sinfiguras();
   await say("","La función ha terminado, así que ya pueden irse. Uno a uno dejan la entrada en el asiento y se deshacen en pétalos. Todos menos los del palco.");
+  g.efe.legion(0);
   await say("Dalia","Esos deben de ser los críticos.","fun");
   await say("Reena","De esos me encargo yo.","fun");
   await say("Pía","¡Pues con música! ¡Tú pega y yo canto!","joy");
   await fight({w:['rrr'],bucle:1,hor:'rrarrab',n:'Los del palco',c:'#ff9a4a',hp:175,mus:'boss',obj:{t:'horda',n:16,max:4,txt:'Echa a los críticos del palco',quien:P,voces:["¡Y la heroína les dio con la espada, y la crítica quedó callada!","¡Se le rompe el vestido y no le importa nada!",'']},first:'El vestido es ligero: se rompe pronto y, cuando se rompe, pegas más.'});
+  g.efe.quita(g.efe._te);
   await say("Dalia","Ha sido precioso. Sobre todo cuando se te ha caído la manga.","suave");
   await say("Reena","Eso no estaba en el guion.","fun");
   await say("Dalia","Lo mejor nunca está en el guion. Ven a los Baños. Tengo agua caliente, aguja e hilo, y ninguna prisa.","fun");
@@ -349,6 +351,7 @@ export const ACTOS={
   await say("Reena","Era yo. La parte de mí que no ha olvidado.","sad");
   await say("","El cristal se abre como una puerta. Al otro lado hay flores hasta donde alcanza la vista, y una mujer que las está regando.");
   await lugar('planar');
+  await cine('s_puertas');
   await say("Maren","Te pedí que no siguieras.","sad");
   await say("Reena","Maren. Eres tú. Eres la mujer que cantaba.","surprised");
   await say("Maren","Ahora me llaman la Jardinera. Cuido las flores de todo el mundo para que no se sequen. Es lo menos que puedo hacer. Fue culpa mía.","sad");
@@ -359,6 +362,7 @@ export const ACTOS={
   await say("Reena","¿Qué te prometí, Maren?","duda");
   await say("Maren","No voy a decírtelo. Si lo recuerdas, la flor volverá a abrirse y acabará lo que empezó.","sad");
   await say("","Detrás de Maren se abre una flor negra, enorme, con ojos. Ha crecido durante siete años con todo lo que Maren siente y no se atreve a decir.");
+  g.efe.quita(g.efe._pu);
   await cine('s_negra');
   await say("Maren","¡Vete, Reena! ¡A ella no sé pararla!","surprised");
   g.efe.quita(g.efe._ne);if(g.efe._ex0)g.post.u.ex.value=g.efe._ex0;
