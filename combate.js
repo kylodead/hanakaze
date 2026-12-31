@@ -68,6 +68,7 @@ export const TEC={
  parada:['Parada',['gua'],'Levanta la guardia en el último instante. Devuelve los proyectiles y aturde.'],
  remate:['Remate',['pes'],'Cuando un enemigo se rompe, acércate y pulsa el fuerte.'],
  fijar:['Fija un objetivo',['fij'],'La cámara lo sigue. Vuelve a pulsar para soltarlo.'],
+ choque:['Choque de espadas',['atk'],'Si tu tajo y el de un jefe llegan a la vez, las hojas se quedan trabadas. Pulsa cada vez que se cierre el aro.'],
  aliado:['Llama a tu gente',['al1'],'Tras una parada o una esquiva perfecta entran con más fuerza y vuelven antes.'],
  pieza:['La armadura cede antes que tú',[],'Cada pieza perdida te hace más ligera y te deja más expuesta. Un remate te cose una.'],
  frasco:['Bebe del frasco',['fra'],'Tienes tres por episodio.']};
@@ -83,6 +84,7 @@ export class Guia{
 }
 // ---------- cámaras: presentación, remate y caída del jefe
 export function camaraCombate(g,dt){const c=g.cam,h=g.hero.p,v=g._cv=g._cv||new V();const fov=f=>{if(Math.abs(c.fov-f)>.05){c.fov=f;c.updateProjectionMatrix();}};const pr=g.w<g.h?1.3:1;
+  if(g.cho&&g.cho.on)return g.cho.camara(g.rdt||dt);
   if(g.pres>0&&g.preE){const e=g.preE,D=g.preD,t=1-g.pres/D;g.pres-=dt;const f=e.a.root.rotation.y+(e.f?0:Math.atan2(h.x-e.p.x,h.z-e.p.z)-e.a.root.rotation.y)*0,al=e.D?e.D.al:2.4,R=(e.rad||.7)+(e.D?2.6:1.35),k=E(cl(t*1.05));const H=e.a.head?e.a.head.getWorldPosition(v):v.copy(e.p).setY(al*.7);const a=f+lerp(.85,.22,k),d=lerp(R*1.45,R*1.05,k)*pr;c.position.set(H.x+Math.sin(a)*d,Math.max(.25,lerp(.35,H.y*.72,k)),H.z+Math.cos(a)*d);c.lookAt(H.x-Math.cos(a)*.25*(e.D?2:1),H.y-(e.D?.35:.28)*lerp(1.6,1,k),H.z+Math.sin(a)*.25*(e.D?2:1));(g._qf=g._qf||new V()).copy(H);fov(lerp(46,36,k));g.post.foc=c.position.distanceTo(H);g.post.focK=.7;g.cp.set(h.x,1.2,h.z);if(g.pres<=0){g.pres=0;g.post.focK=0;g.yaw=Math.atan2(h.x-e.p.x,h.z-e.p.z);fov(g.w<g.h?62:48);}return true;}
   if(g.finC){const F=g.finC,e=F.e;F.t+=g.rdt||dt;const t=cl(F.t/F.d),mx=(h.x+e.p.x)/2,mz=(h.z+e.p.z)/2,b=Math.atan2(h.x-e.p.x,h.z-e.p.z),R=(e.boss?3.2+(e.rad||.5)*1.5:2.7)*pr,a=b+F.sg*lerp(1.25,.45,E(t));const d=R*lerp(.92,1.22,t);c.position.set(mx+Math.sin(a)*d,lerp(.55,1.35,E(t)),mz+Math.cos(a)*d);c.lookAt(mx,e.boss?1.45:1.05,mz);(g._qf=g._qf||new V()).set(mx,1.1,mz);fov(lerp(40,50,t));g.post.foc=d;g.post.focK=.55;g.cp.set(h.x,1.2,h.z);if(t>=1){g.finC=null;g.post.focK=0;}return true;}
   if(g.mueC){const M=g.mueC,e=M.e;M.t+=g.rdt||dt;const t=cl(M.t/M.d),R=((e.rad||.6)*1.6+(e.D?4.2:2.6))*pr,a=M.a+t*.65;const H=e.a.head?e.a.head.getWorldPosition(v):v.copy(e.p).setY((e.D?e.D.al:1.8)*.6);const hy=M.y=M.y===undefined?H.y:M.y+(H.y-M.y)*Math.min(1,5*(g.rdt||dt)),mx=(e.p.x+H.x)/2,mz=(e.p.z+H.z)/2;c.position.set(mx+Math.sin(a)*R,Math.max(.45,hy*.62+.25*t),mz+Math.cos(a)*R);c.lookAt(mx,hy*.66,mz);(g._qf=g._qf||new V()).set(mx,Math.max(.8,hy*.66),mz);fov(44);g.post.foc=R;g.post.focK=.5;g.cp.set(h.x,1.2,h.z);if(t>=1||g.state==='talk'){g.mueC=null;g.post.focK=0;}return true;}
